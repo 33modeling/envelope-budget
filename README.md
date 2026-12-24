@@ -7,31 +7,33 @@
 <!-- code-structure:begin -->
 ## 코드 구조
 
+[**데이터 흐름 · 변경 영향 · 테스트 · 유지보수 보기 →**](./docs/code-atlas.md)
+
 ![envelope-budget · 코드 구조](./docs/code-structure.svg)
 
-[원본 SVG](./docs/code-structure.svg) · [분석 기준 `a8d963eda7`](https://github.com/33modeling/envelope-budget/tree/a8d963eda7cb1ed4c1467db428e28b2cb889dca3)
+[원본 SVG](./docs/code-structure.svg) · [분석 기준 `e4b82b19f6`](https://github.com/33modeling/envelope-budget/tree/e4b82b19f6ff43820930b3c241b6d8be76550ff3)
 
 <details>
 <summary>그림에 표시한 경로와 근거</summary>
 
-- [`src/main.js`](https://github.com/33modeling/envelope-budget/blob/a8d963eda7cb1ed4c1467db428e28b2cb889dca3/src/main.js)
-  - [L2](https://github.com/33modeling/envelope-budget/blob/a8d963eda7cb1ed4c1467db428e28b2cb889dca3/src/main.js#L2) 가져옴 → [`src/budget.js`](https://github.com/33modeling/envelope-budget/blob/a8d963eda7cb1ed4c1467db428e28b2cb889dca3/src/budget.js)
-  - [L6](https://github.com/33modeling/envelope-budget/blob/a8d963eda7cb1ed4c1467db428e28b2cb889dca3/src/main.js#L6) 가져옴 → [`src/schedules.js`](https://github.com/33modeling/envelope-budget/blob/a8d963eda7cb1ed4c1467db428e28b2cb889dca3/src/schedules.js)
-  - [L9](https://github.com/33modeling/envelope-budget/blob/a8d963eda7cb1ed4c1467db428e28b2cb889dca3/src/main.js#L9) 가져옴 → [`src/store.js`](https://github.com/33modeling/envelope-budget/blob/a8d963eda7cb1ed4c1467db428e28b2cb889dca3/src/store.js)
-- [`index.html`](https://github.com/33modeling/envelope-budget/blob/a8d963eda7cb1ed4c1467db428e28b2cb889dca3/index.html)
-  - [L17](https://github.com/33modeling/envelope-budget/blob/a8d963eda7cb1ed4c1467db428e28b2cb889dca3/index.html#L17) 불러옴 → [`src/main.js`](https://github.com/33modeling/envelope-budget/blob/a8d963eda7cb1ed4c1467db428e28b2cb889dca3/src/main.js)
-- [`src/store.js`](https://github.com/33modeling/envelope-budget/blob/a8d963eda7cb1ed4c1467db428e28b2cb889dca3/src/store.js)
-  - [L2](https://github.com/33modeling/envelope-budget/blob/a8d963eda7cb1ed4c1467db428e28b2cb889dca3/src/store.js#L2) 가져옴 → [`src/rules.js`](https://github.com/33modeling/envelope-budget/blob/a8d963eda7cb1ed4c1467db428e28b2cb889dca3/src/rules.js)
-  - [L3](https://github.com/33modeling/envelope-budget/blob/a8d963eda7cb1ed4c1467db428e28b2cb889dca3/src/store.js#L3) 가져옴 → [`src/months.js`](https://github.com/33modeling/envelope-budget/blob/a8d963eda7cb1ed4c1467db428e28b2cb889dca3/src/months.js)
-- [`src/main.js:109`](https://github.com/33modeling/envelope-budget/blob/a8d963eda7cb1ed4c1467db428e28b2cb889dca3/src/main.js#L109) · [`txView`](https://github.com/33modeling/envelope-budget/blob/a8d963eda7cb1ed4c1467db428e28b2cb889dca3/src/main.js#L109)
-  - [L111](https://github.com/33modeling/envelope-budget/blob/a8d963eda7cb1ed4c1467db428e28b2cb889dca3/src/main.js#L111) 호출식 → [`won`](https://github.com/33modeling/envelope-budget/blob/a8d963eda7cb1ed4c1467db428e28b2cb889dca3/src/main.js#L16)
-  - [L114](https://github.com/33modeling/envelope-budget/blob/a8d963eda7cb1ed4c1467db428e28b2cb889dca3/src/main.js#L114) 호출식 → [`esc`](https://github.com/33modeling/envelope-budget/blob/a8d963eda7cb1ed4c1467db428e28b2cb889dca3/src/main.js#L15)
-  - [L124](https://github.com/33modeling/envelope-budget/blob/a8d963eda7cb1ed4c1467db428e28b2cb889dca3/src/main.js#L124) 호출식 → [`accName`](https://github.com/33modeling/envelope-budget/blob/a8d963eda7cb1ed4c1467db428e28b2cb889dca3/src/main.js#L44)
+- [`src/main.js`](https://github.com/33modeling/envelope-budget/blob/e4b82b19f6ff43820930b3c241b6d8be76550ff3/src/main.js)
+  - [L2](https://github.com/33modeling/envelope-budget/blob/e4b82b19f6ff43820930b3c241b6d8be76550ff3/src/main.js#L2) 가져옴 → [`src/budget.js`](https://github.com/33modeling/envelope-budget/blob/e4b82b19f6ff43820930b3c241b6d8be76550ff3/src/budget.js)
+  - [L6](https://github.com/33modeling/envelope-budget/blob/e4b82b19f6ff43820930b3c241b6d8be76550ff3/src/main.js#L6) 가져옴 → [`src/schedules.js`](https://github.com/33modeling/envelope-budget/blob/e4b82b19f6ff43820930b3c241b6d8be76550ff3/src/schedules.js)
+  - [L9](https://github.com/33modeling/envelope-budget/blob/e4b82b19f6ff43820930b3c241b6d8be76550ff3/src/main.js#L9) 가져옴 → [`src/store.js`](https://github.com/33modeling/envelope-budget/blob/e4b82b19f6ff43820930b3c241b6d8be76550ff3/src/store.js)
+- [`index.html`](https://github.com/33modeling/envelope-budget/blob/e4b82b19f6ff43820930b3c241b6d8be76550ff3/index.html)
+  - [L17](https://github.com/33modeling/envelope-budget/blob/e4b82b19f6ff43820930b3c241b6d8be76550ff3/index.html#L17) 불러옴 → [`src/main.js`](https://github.com/33modeling/envelope-budget/blob/e4b82b19f6ff43820930b3c241b6d8be76550ff3/src/main.js)
+- [`src/store.js`](https://github.com/33modeling/envelope-budget/blob/e4b82b19f6ff43820930b3c241b6d8be76550ff3/src/store.js)
+  - [L2](https://github.com/33modeling/envelope-budget/blob/e4b82b19f6ff43820930b3c241b6d8be76550ff3/src/store.js#L2) 가져옴 → [`src/rules.js`](https://github.com/33modeling/envelope-budget/blob/e4b82b19f6ff43820930b3c241b6d8be76550ff3/src/rules.js)
+  - [L3](https://github.com/33modeling/envelope-budget/blob/e4b82b19f6ff43820930b3c241b6d8be76550ff3/src/store.js#L3) 가져옴 → [`src/months.js`](https://github.com/33modeling/envelope-budget/blob/e4b82b19f6ff43820930b3c241b6d8be76550ff3/src/months.js)
+- [`src/main.js:109`](https://github.com/33modeling/envelope-budget/blob/e4b82b19f6ff43820930b3c241b6d8be76550ff3/src/main.js#L109) · [`txView`](https://github.com/33modeling/envelope-budget/blob/e4b82b19f6ff43820930b3c241b6d8be76550ff3/src/main.js#L109)
+  - [L111](https://github.com/33modeling/envelope-budget/blob/e4b82b19f6ff43820930b3c241b6d8be76550ff3/src/main.js#L111) 호출식 → [`won`](https://github.com/33modeling/envelope-budget/blob/e4b82b19f6ff43820930b3c241b6d8be76550ff3/src/main.js#L16)
+  - [L114](https://github.com/33modeling/envelope-budget/blob/e4b82b19f6ff43820930b3c241b6d8be76550ff3/src/main.js#L114) 호출식 → [`esc`](https://github.com/33modeling/envelope-budget/blob/e4b82b19f6ff43820930b3c241b6d8be76550ff3/src/main.js#L15)
+  - [L124](https://github.com/33modeling/envelope-budget/blob/e4b82b19f6ff43820930b3c241b6d8be76550ff3/src/main.js#L124) 호출식 → [`accName`](https://github.com/33modeling/envelope-budget/blob/e4b82b19f6ff43820930b3c241b6d8be76550ff3/src/main.js#L44)
 
 같이 읽을 테스트
 
-- [`test/schedules.test.js:4`](https://github.com/33modeling/envelope-budget/blob/a8d963eda7cb1ed4c1467db428e28b2cb889dca3/test/schedules.test.js#L4) → [`src/store.js`](https://github.com/33modeling/envelope-budget/blob/a8d963eda7cb1ed4c1467db428e28b2cb889dca3/src/store.js)
-- [`test/store-report.test.js:3`](https://github.com/33modeling/envelope-budget/blob/a8d963eda7cb1ed4c1467db428e28b2cb889dca3/test/store-report.test.js#L3) → [`src/store.js`](https://github.com/33modeling/envelope-budget/blob/a8d963eda7cb1ed4c1467db428e28b2cb889dca3/src/store.js)
+- [`test/schedules.test.js:4`](https://github.com/33modeling/envelope-budget/blob/e4b82b19f6ff43820930b3c241b6d8be76550ff3/test/schedules.test.js#L4) → [`src/store.js`](https://github.com/33modeling/envelope-budget/blob/e4b82b19f6ff43820930b3c241b6d8be76550ff3/src/store.js)
+- [`test/store-report.test.js:3`](https://github.com/33modeling/envelope-budget/blob/e4b82b19f6ff43820930b3c241b6d8be76550ff3/test/store-report.test.js#L3) → [`src/store.js`](https://github.com/33modeling/envelope-budget/blob/e4b82b19f6ff43820930b3c241b6d8be76550ff3/src/store.js)
 
 [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) · [AGENTS.md](./AGENTS.md)
 
