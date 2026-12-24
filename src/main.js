@@ -3,7 +3,7 @@ import { INCOME, assignAverage, clearMonth, computeMonth, copyPreviousMonth, cov
 import { formatWon, parseWon } from './money.js';
 import { addDays, addMonths, isValidDate, monthLabel, today } from './months.js';
 import { OPS, applyRules, rankRules, ruleMatches } from './rules.js';
-import { FREQ, describeSchedule, dueTransactions, occurrences, scheduleStatus } from './schedules.js';
+import { FREQ, carryHistory, describeSchedule, dueTransactions, isSkipped, occurrences, scheduleStatus } from './schedules.js';
 import { decodeBytes, guessColumns, isDuplicate, parseCSV, rowsToTransactions, toCSV } from './csv.js';
 import { monthReport, trend } from './report.js';
 import { accountBalance, addAccount, addTransaction, deleteTransaction, emptyState, load, makeId, sampleState, save, updateTransaction, validState } from './store.js';
@@ -130,6 +130,8 @@ function txView() {
 }
 
 function txForm(tx) {
+  // 옮기기는 받은 쪽에서 열어도 보낸 쪽 거래로 보여 준다(계좌 = 보낸 계좌, 받는 계좌 = 받은 계좌)
+  if (tx?.transferId && tx.amount > 0) tx = state.transactions.find(t => t.id === tx.transferId) || tx;
   const isNew = !tx; tx = tx || { date: today(), account: ui.account !== 'all' && ui.account !== 'uncat' ? ui.account : state.accounts[0]?.id, amount: 0 };
   const kind = tx.transferId ? 'transfer' : tx.amount > 0 ? 'in' : 'out';
   const h = `<h2>${isNew ? '거래 넣기' : '거래 고치기'}</h2><form data-form="tx" class="stack" data-id="${tx.id || ''}">
@@ -173,7 +175,7 @@ function schedView() {
   }
   h += '</section>';
   const soon = [];
-  for (const s of state.schedules) for (const o of occurrences(s, td, addDays(td, 30))) soon.push({ s, o });
+  for (const s of state.schedules) for (const o of occurrences(s, td, addDays(td, 30))) if (!isSkipped(s, o.due)) soon.push({ s, o });
   soon.sort((a, b) => (a.o.date < b.o.date ? -1 : 1));
   if (soon.length) {
     h += `<section class="card"><h3>다가올 30일</h3><ul class="plain">${soon.slice(0, 30).map(({ s, o }) => `<li><span>${o.date.slice(5)} ${esc(s.name || s.payee)}</span><span>${won(s.amount, { sign: true })}</span></li>`).join('')}</ul>
@@ -348,7 +350,7 @@ document.addEventListener('click', e => {
     case 'acc': ui.account = id; render(); break;
     case 'newTx': txForm(); break;
     case 'editTx': txForm(state.transactions.find(t => t.id === id)); break;
-    case 'delTx': if (confirm('이 거래를 지울까요?')) { commit(deleteTransaction(state, dialogCtx.tx), '지웠어요'); closeDialog(); } break;
+    case 'delTx': if (confirm('이 거래를 지울까요?')) { commit(deleteTransaction(state, dialogCtx.tx), state.transactions.find(t => t.id === dialogCtx.tx)?.scheduleId ? '지웠어요. 이 회차는 다시 넣지 않아요' : '지웠어요'); closeDialog(); } break;
     case 'newSched': schedForm(); break;
     case 'editSched': schedForm(state.schedules.find(s => s.id === id)); break;
     case 'delSched': if (confirm('반복 거래를 지울까요? 이미 넣은 거래는 남아요.')) { commit({ ...state, schedules: state.schedules.filter(s => s.id !== dialogCtx.sched) }); closeDialog(); } break;
@@ -469,7 +471,10 @@ document.addEventListener('submit', e => {
       if (fid) {
         const old = state.transactions.find(t => t.id === fid);
         const patch = { date: v.date, payee: v.payee.trim(), amount, memo: v.memo.trim() };
-        if (!old.transferId) { patch.category = v.category || null; patch.account = v.account; }
+        if (old.transferId) {
+          if (v.transferAccount === v.account) { toast('받는 계좌가 같아요'); return; }
+          patch.account = v.account; patch.transferAccount = v.transferAccount;
+        } else { patch.category = v.category || null; patch.account = v.account; }
         const next = updateTransaction(state, fid, patch);
         const learned = next.lastLearned; delete next.lastLearned;
         commit(next, learned === 'created' ? `‘${patch.payee}’ 규칙을 새로 배웠어요` : learned === 'updated' ? `‘${patch.payee}’ 규칙을 고쳤어요` : '고쳤어요');
@@ -488,7 +493,7 @@ document.addEventListener('submit', e => {
         weekend: v.weekend || '', endMode: v.endMode, autoPost: !!v.autoPost };
       if (s.endMode === 'count') { s.endCount = Math.max(1, Number(v.endValue) || 1); }
       if (s.endMode === 'date') { if (!isValidDate(v.endValue)) { toast('끝 날짜를 2027-12-31 처럼 넣어 주세요'); return; } s.endDate = v.endValue; }
-      const schedules = fid ? state.schedules.map(x => (x.id === fid ? s : x)) : [...state.schedules, s];
+      const schedules = fid ? state.schedules.map(x => (x.id === fid ? carryHistory(x, s, state.transactions) : x)) : [...state.schedules, s];
       state = { ...state, schedules }; postDueSchedules(); commit(state, '저장했어요'); closeDialog(); break;
     }
     case 'rule': {

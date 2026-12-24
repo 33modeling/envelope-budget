@@ -42,13 +42,38 @@ export function nextOccurrence(s, after) {
   return occurrences(s, after, '9999-12-31', 1)[0] || null;
 }
 
+// 넣지 않을 회차: 거래를 지워 건너뛴 회차(skipped), 일정을 고치기 전에 이미 처리한 기간(skipThrough)
+export function isSkipped(s, due) { return (s.skipped || []).includes(due) || (!!s.skipThrough && due <= s.skipThrough); }
+
+const TIMING = ['start', 'frequency', 'interval'];
+// 고친 일정에 지난 처리 내역을 이어 준다. 날짜가 바뀌면 이미 넣은(또는 건너뛴) 마지막 회차가 든 기간까지는 다시 넣지 않는다.
+export function carryHistory(old, next, transactions) {
+  const out = { ...next };
+  if (old.skipped?.length) out.skipped = old.skipped;
+  if (old.skipThrough) out.skipThrough = old.skipThrough;
+  if (TIMING.every(k => (old[k] || 1) === (next[k] || 1))) return out;
+  const handled = [...transactions.filter(t => t.scheduleId === old.id && t.occurrence).map(t => t.occurrence), ...(old.skipped || [])].sort();
+  if (!handled.length) return out;
+  const last = handled[handled.length - 1];
+  const dues = new Set(occurrences({ ...next, weekend: '', endMode: 'never' }, next.start, last, 5000).map(o => o.due));
+  if (!old.skipThrough && handled.every(d => dues.has(d))) return out; // 시작일만 앞으로 늘린 경우 등: 회차 날짜가 그대로다
+  let through = last;
+  if (old.frequency === next.frequency) {
+    if (next.frequency === 'weekly') through = addDays(last, 6 - weekday(last));
+    if (next.frequency === 'monthly') through = `${last.slice(0, 7)}-${String(daysInMonth(last.slice(0, 7))).padStart(2, '0')}`;
+    if (next.frequency === 'yearly') through = `${last.slice(0, 4)}-12-31`;
+  }
+  out.skipThrough = old.skipThrough > through ? old.skipThrough : through;
+  return out;
+}
+
 export function occurrenceId(s, due) { return `sch:${s.id}:${due}`; }
 
 // 상태: 끝남·놓침(지난 날짜인데 안 넣음)·오늘·곧(7일 안)·예정. next 는 아직 안 넣은 첫 번째 날짜.
 export function scheduleStatus(s, transactions, today, upcomingDays = 7) {
   const posted = new Set(transactions.filter(t => t.scheduleId === s.id).map(t => t.occurrence));
   const horizon = addDays(today, 3660);
-  const next = occurrences(s, s.start, horizon, 5000).find(o => !posted.has(o.due)) || null;
+  const next = occurrences(s, s.start, horizon, 5000).find(o => !posted.has(o.due) && !isSkipped(s, o.due)) || null;
   if (!next) return { status: 'completed', next: null };
   if (next.date < today) return { status: 'missed', next };
   if (next.date === today) return { status: 'due', next };
@@ -63,7 +88,7 @@ export function dueTransactions(schedules, transactions, today, { all = false, m
   for (const s of schedules) {
     if (!all && !s.autoPost) continue;
     for (const o of occurrences(s, s.start, today, 2000)) {
-      if (posted.has(`${s.id}|${o.due}`)) continue;
+      if (posted.has(`${s.id}|${o.due}`) || isSkipped(s, o.due)) continue;
       out.push({
         id: makeId(), date: o.date, account: s.account, payee: s.payee, amount: s.amount,
         category: s.category || null, memo: s.name || '', scheduleId: s.id, occurrence: o.due,

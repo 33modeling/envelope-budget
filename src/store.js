@@ -68,6 +68,8 @@ export function addTransaction(state, input) {
 export function updateTransaction(state, id, patch) {
   const old = state.transactions.find(t => t.id === id);
   if (!old) return state;
+  // 옮기기는 어느 쪽에서 열어 고쳐도 돈의 방향(부호)은 그대로 둔다
+  if (old.transferId && 'amount' in patch) patch = { ...patch, amount: (old.amount < 0 ? -1 : 1) * Math.abs(patch.amount) };
   let transactions = state.transactions.map(t => (t.id === id ? { ...t, ...patch } : t));
   if (old.transferId) {
     const mirror = {};
@@ -75,6 +77,8 @@ export function updateTransaction(state, id, patch) {
     if ('amount' in patch) mirror.amount = -patch.amount;
     if ('payee' in patch) mirror.payee = patch.payee;
     if ('memo' in patch) mirror.memo = patch.memo;
+    if ('account' in patch) mirror.transferAccount = patch.account;
+    if ('transferAccount' in patch) mirror.account = patch.transferAccount;
     transactions = transactions.map(t => (t.id === old.transferId ? { ...t, ...mirror } : t));
   }
   let next = { ...state, transactions };
@@ -89,7 +93,10 @@ export function updateTransaction(state, id, patch) {
 export function deleteTransaction(state, id) {
   const t = state.transactions.find(x => x.id === id);
   const drop = new Set([id, t?.transferId].filter(Boolean));
-  return { ...state, transactions: state.transactions.filter(x => !drop.has(x.id)) };
+  // 반복 일정으로 들어간 거래를 지우면 그 회차는 건너뛴 것으로 적어 둔다(다시 열 때 되살아나지 않게)
+  const schedules = t?.scheduleId && t.occurrence
+    ? state.schedules.map(s => (s.id === t.scheduleId ? { ...s, skipped: [...new Set([...(s.skipped || []), t.occurrence])].sort() } : s)) : state.schedules;
+  return { ...state, schedules, transactions: state.transactions.filter(x => !drop.has(x.id)) };
 }
 
 export function addAccount(state, { name, kind = 'bank', opening = 0, date = today() }) {

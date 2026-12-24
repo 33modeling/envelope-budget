@@ -49,3 +49,19 @@ test('월 보고: 분류별 지출·비율·미분류·흐름', () => {
   const sk = s.transactions.find(t => t.payee === 'SK텔레콤'); assert.equal(sk.category, 'c2');
   assert.equal(trend(s, '2026-11', 6).length, 6);
 });
+
+test('옮기기를 어느 쪽에서 고쳐도 방향이 그대로이고, 계좌를 바꾸면 두 거래에 함께 반영된다', () => {
+  let s = emptyState();
+  for (const name of ['통장', '카드', '저축']) s = addAccount(s, { name });
+  const [a, b, c] = s.accounts.map(x => x.id);
+  s = addTransaction(s, { date: '2026-11-02', account: a, amount: -100000, transferAccount: b, payee: '옮기기' });
+  const from = s.transactions.find(t => t.account === a), to = s.transactions.find(t => t.account === b);
+  s = updateTransaction(s, to.id, { amount: -100000, memo: '메모만' });
+  assert.deepEqual([a, b].map(x => accountBalance(s, x)), [-100000, 100000]);
+  s = updateTransaction(s, to.id, { amount: -30000 });
+  assert.deepEqual([a, b].map(x => accountBalance(s, x)), [-30000, 30000]);
+  s = updateTransaction(s, from.id, { amount: -30000, account: a, transferAccount: c });
+  assert.deepEqual([a, b, c].map(x => accountBalance(s, x)), [-30000, 0, 30000]);
+  assert.equal(s.transactions.find(t => t.id === to.id).transferAccount, a);
+  assert.equal(s.transactions.find(t => t.id === from.id).transferAccount, c);
+});
