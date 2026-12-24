@@ -4,6 +4,42 @@
 
 달마다 돈을 봉투(분류)에 나눠 담는 한국어 가계부 웹앱. 휴대폰 화면 기준, 서버 없이 브라우저에만 저장한다.
 
+<!-- code-structure:begin -->
+## 코드 구조
+
+![envelope-budget · 코드 구조](./docs/code-structure.svg)
+
+[원본 SVG](./docs/code-structure.svg) · [분석 기준 `a8d963eda7`](https://github.com/33modeling/envelope-budget/tree/a8d963eda7cb1ed4c1467db428e28b2cb889dca3)
+
+<details>
+<summary>그림에 표시한 경로와 근거</summary>
+
+- [`src/main.js`](https://github.com/33modeling/envelope-budget/blob/a8d963eda7cb1ed4c1467db428e28b2cb889dca3/src/main.js)
+  - [L2](https://github.com/33modeling/envelope-budget/blob/a8d963eda7cb1ed4c1467db428e28b2cb889dca3/src/main.js#L2) 가져옴 → [`src/budget.js`](https://github.com/33modeling/envelope-budget/blob/a8d963eda7cb1ed4c1467db428e28b2cb889dca3/src/budget.js)
+  - [L6](https://github.com/33modeling/envelope-budget/blob/a8d963eda7cb1ed4c1467db428e28b2cb889dca3/src/main.js#L6) 가져옴 → [`src/schedules.js`](https://github.com/33modeling/envelope-budget/blob/a8d963eda7cb1ed4c1467db428e28b2cb889dca3/src/schedules.js)
+  - [L9](https://github.com/33modeling/envelope-budget/blob/a8d963eda7cb1ed4c1467db428e28b2cb889dca3/src/main.js#L9) 가져옴 → [`src/store.js`](https://github.com/33modeling/envelope-budget/blob/a8d963eda7cb1ed4c1467db428e28b2cb889dca3/src/store.js)
+- [`index.html`](https://github.com/33modeling/envelope-budget/blob/a8d963eda7cb1ed4c1467db428e28b2cb889dca3/index.html)
+  - [L17](https://github.com/33modeling/envelope-budget/blob/a8d963eda7cb1ed4c1467db428e28b2cb889dca3/index.html#L17) 불러옴 → [`src/main.js`](https://github.com/33modeling/envelope-budget/blob/a8d963eda7cb1ed4c1467db428e28b2cb889dca3/src/main.js)
+- [`src/store.js`](https://github.com/33modeling/envelope-budget/blob/a8d963eda7cb1ed4c1467db428e28b2cb889dca3/src/store.js)
+  - [L2](https://github.com/33modeling/envelope-budget/blob/a8d963eda7cb1ed4c1467db428e28b2cb889dca3/src/store.js#L2) 가져옴 → [`src/rules.js`](https://github.com/33modeling/envelope-budget/blob/a8d963eda7cb1ed4c1467db428e28b2cb889dca3/src/rules.js)
+  - [L3](https://github.com/33modeling/envelope-budget/blob/a8d963eda7cb1ed4c1467db428e28b2cb889dca3/src/store.js#L3) 가져옴 → [`src/months.js`](https://github.com/33modeling/envelope-budget/blob/a8d963eda7cb1ed4c1467db428e28b2cb889dca3/src/months.js)
+- [`src/main.js:109`](https://github.com/33modeling/envelope-budget/blob/a8d963eda7cb1ed4c1467db428e28b2cb889dca3/src/main.js#L109) · [`txView`](https://github.com/33modeling/envelope-budget/blob/a8d963eda7cb1ed4c1467db428e28b2cb889dca3/src/main.js#L109)
+  - [L111](https://github.com/33modeling/envelope-budget/blob/a8d963eda7cb1ed4c1467db428e28b2cb889dca3/src/main.js#L111) 호출식 → [`won`](https://github.com/33modeling/envelope-budget/blob/a8d963eda7cb1ed4c1467db428e28b2cb889dca3/src/main.js#L16)
+  - [L114](https://github.com/33modeling/envelope-budget/blob/a8d963eda7cb1ed4c1467db428e28b2cb889dca3/src/main.js#L114) 호출식 → [`esc`](https://github.com/33modeling/envelope-budget/blob/a8d963eda7cb1ed4c1467db428e28b2cb889dca3/src/main.js#L15)
+  - [L124](https://github.com/33modeling/envelope-budget/blob/a8d963eda7cb1ed4c1467db428e28b2cb889dca3/src/main.js#L124) 호출식 → [`accName`](https://github.com/33modeling/envelope-budget/blob/a8d963eda7cb1ed4c1467db428e28b2cb889dca3/src/main.js#L44)
+
+같이 읽을 테스트
+
+- [`test/schedules.test.js:4`](https://github.com/33modeling/envelope-budget/blob/a8d963eda7cb1ed4c1467db428e28b2cb889dca3/test/schedules.test.js#L4) → [`src/store.js`](https://github.com/33modeling/envelope-budget/blob/a8d963eda7cb1ed4c1467db428e28b2cb889dca3/src/store.js)
+- [`test/store-report.test.js:3`](https://github.com/33modeling/envelope-budget/blob/a8d963eda7cb1ed4c1467db428e28b2cb889dca3/test/store-report.test.js#L3) → [`src/store.js`](https://github.com/33modeling/envelope-budget/blob/a8d963eda7cb1ed4c1467db428e28b2cb889dca3/src/store.js)
+
+[docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) · [AGENTS.md](./AGENTS.md)
+
+표시한 버전에서 확인한 경로만 발췌했습니다. 실행 순서와 조건별 분기는 해당 줄에서 확인하세요.
+
+</details>
+<!-- code-structure:end -->
+
 ## 기능
 
 - **봉투식 예산**: 수입은 '배정할 돈'이 되고, 봉투마다 배정한다. 남은 돈은 다음 달로 넘어가고, 초과한 봉투는 빨갛게 보인다. 초과액은 봉투마다 '다음 달 이 봉투로 넘기기'(빚으로 이월) 또는 '다음 달 배정할 돈에서 빼기' 가운데 고른다. 봉투 사이 옮기기, 초과 메우기, 다음 달로 미루기, 지난달 복사, 3개월 평균 배정.
