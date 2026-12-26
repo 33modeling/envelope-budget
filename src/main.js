@@ -5,6 +5,7 @@ import { addDays, addMonths, isValidDate, monthLabel, today } from './months.js'
 import { OPS, applyRules, rankRules, ruleMatches } from './rules.js';
 import { FREQ, carryHistory, describeSchedule, dueTransactions, isSkipped, occurrences, scheduleStatus } from './schedules.js';
 import { decodeBytes, guessColumns, isDuplicate, parseCSV, rowsToTransactions, toCSV } from './csv.js';
+import { cashFlow } from './flow.js';
 import { monthReport, trend } from './report.js';
 import { accountBalance, addAccount, addTransaction, deleteTransaction, emptyState, load, makeId, sampleState, save, updateTransaction, validState } from './store.js';
 
@@ -16,7 +17,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const won = (n, o) => formatWon(n, o);
 
 let state = load(storage) || emptyState();
-const ui = { tab: 'budget', month: today().slice(0, 7), reportMonth: today().slice(0, 7), account: 'all', search: '', csv: null };
+const ui = { tab: 'budget', month: today().slice(0, 7), reportMonth: today().slice(0, 7), account: 'all', search: '', txLimit: 400, csv: null };
 
 function commit(next, msg) {
   state = next;
@@ -111,21 +112,26 @@ function txView() {
   let h = `<div class="chips"><button class="chip ${ui.account === 'all' ? 'on' : ''}" data-act="acc" data-id="all">전체<small>${won(accs.reduce((s, a) => s + accountBalance(state, a.id), 0))}</small></button>`
     + accs.map(a => `<button class="chip ${ui.account === a.id ? 'on' : ''}" data-act="acc" data-id="${a.id}">${esc(a.name)}<small>${won(accountBalance(state, a.id))}</small></button>`).join('')
     + `<button class="chip ${ui.account === 'uncat' ? 'on' : ''}" data-act="acc" data-id="uncat">미분류</button></div>`;
-  h += `<div class="row"><input type="search" id="search" placeholder="가게·메모 찾기" value="${esc(ui.search)}" aria-label="거래 찾기"><button class="primary" data-act="newTx" ${accs.length ? '' : 'disabled'}>+ 거래</button></div>`;
+  h += `<div class="row"><input type="search" id="search" placeholder="가게·메모·분류·날짜 찾기" value="${esc(ui.search)}" aria-label="거래 찾기"><button class="primary" data-act="newTx" ${accs.length ? '' : 'disabled'}>+ 거래</button></div>`;
   if (!accs.length) h += `<p class="card empty">계좌가 없어요. <button data-act="newAccount">계좌 만들기</button></p>`;
   const q = ui.search.trim().toLowerCase();
   const list = state.transactions.filter(t => (ui.account === 'all' || (ui.account === 'uncat' ? !t.category && !t.transferId : t.account === ui.account))
-    && (!q || `${t.payee} ${t.memo}`.toLowerCase().includes(q))).sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+    && (!q || `${t.payee || ''} ${t.memo || ''} ${t.category ? catName(t.category) : ''} ${t.date}`.toLowerCase().includes(q))).sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
   let last = '';
   h += '<section class="card list">';
   if (!list.length && accs.length) h += '<p class="muted pad">거래가 없어요.</p>';
-  for (const t of list.slice(0, 400)) {
-    if (t.date !== last) { last = t.date; h += `<div class="day">${t.date.slice(5).replace('-', '월 ')}일</div>`; }
+  if (list.length) {
+    const summary = cashFlow(list);
+    h += `<div class="pad" id="tx-flow" role="status"><b>검색 결과 ${list.length}건</b> · 입금 ${won(summary.income)} · 출금 ${won(summary.expense)} · 차액 ${won(summary.net, { sign: true })}
+      <p class="muted">전체 검색 결과 합계 · 계좌 간 옮기기 ${summary.transfers}건 제외</p></div>`;
+  }
+  for (const t of list.slice(0, ui.txLimit)) {
+    if (t.date !== last) { last = t.date; h += `<div class="day">${t.date.slice(0, 4)}년 ${t.date.slice(5).replace('-', '월 ')}일</div>`; }
     const sub = t.transferId ? `옮기기 → ${esc(accName(t.transferAccount))}` : t.category ? esc(catName(t.category)) : '<span class="tag">미분류</span>';
     h += `<button class="tx" data-act="editTx" data-id="${t.id}"><span><b>${esc(t.payee || '(이름 없음)')}</b><small>${sub}${ui.account === 'all' ? ' · ' + esc(accName(t.account)) : ''}${t.scheduleId ? ' · 반복' : ''}</small></span>
       <span class="${t.amount < 0 ? '' : 'pos'}">${won(t.amount, { sign: true })}</span></button>`;
   }
-  if (list.length > 400) h += `<p class="muted pad">최근 400건만 보여요. 찾기로 좁혀 보세요.</p>`;
+  if (list.length > ui.txLimit) h += `<button data-act="moreTx">이전 거래 더 보기 · ${list.length - ui.txLimit}건 남음</button>`;
   return h + '</section>';
 }
 
@@ -347,7 +353,14 @@ document.addEventListener('click', e => {
       if (!state.transactions.length || confirm('지금 자료를 지우고 예시 데이터를 넣을까요?')) { state = sampleState(); postDueSchedules(); commit(state, '예시 데이터를 넣었어요'); }
       break;
     case 'wipe': if (confirm('모든 자료를 지울까요? 되돌릴 수 없어요.')) commit(emptyState(), '모두 지웠어요'); break;
-    case 'acc': ui.account = id; render(); break;
+    case 'acc': ui.account = id; ui.txLimit = 400; render(); break;
+    case 'moreTx': {
+      const offset = ui.txLimit;
+      ui.txLimit += 400;
+      render();
+      document.querySelectorAll('.tx[data-act="editTx"]')[offset]?.focus();
+      break;
+    }
     case 'newTx': txForm(); break;
     case 'editTx': txForm(state.transactions.find(t => t.id === id)); break;
     case 'delTx': if (confirm('이 거래를 지울까요?')) { commit(deleteTransaction(state, dialogCtx.tx), state.transactions.find(t => t.id === dialogCtx.tx)?.scheduleId ? '지웠어요. 이 회차는 다시 넣지 않아요' : '지웠어요'); closeDialog(); } break;
@@ -430,7 +443,7 @@ document.addEventListener('change', async e => {
 });
 
 document.addEventListener('input', e => {
-  if (e.target.id === 'search') { ui.search = e.target.value; const pos = e.target.selectionStart; render(); const s = $('#search'); s.focus(); s.setSelectionRange(pos, pos); }
+  if (e.target.id === 'search') { ui.search = e.target.value; ui.txLimit = 400; const pos = e.target.selectionStart; render(); const s = $('#search'); s.focus(); s.setSelectionRange(pos, pos); }
   if (e.target.id === 'ruleTest') {
     const probe = { payee: e.target.value, amount: -1 };
     const hits = rankRules(state.rules).filter(r => ruleMatches(r, probe));
