@@ -44,3 +44,22 @@ npm run build  # vite build
 3. 커밋하고 push한 뒤 `git ls-remote origin HEAD`가 내 커밋과 같은지 확인했다.
 4. 보고에 바뀐 점, 실행한 명령과 결과, 하지 못한 확인을 적었다.
 <!-- repo-navigation:end -->
+
+<!-- local-model:begin -->
+## 로컬 모델에 맡겨 볼 일
+
+새 PC에서 Muse Glimmer 30B나 Qwen4-35B-A3B 같은 로컬 모델로 작업할 때 이 목록에서 고른다. 두 모델은 글과 이미지를 읽고 글만 쓴다. 이 저장소에서 돌려 본 기록은 아직 없으니(2026-12-29) 한 번에 한 가지만 맡기고, 위 규칙과 검사로 결과를 확인한다.
+
+- `src/budget.js`의 `computeMonth`에서 초과한 봉투를 두 달 이상 이월할 때의 잔액 시험을 `test/budget.test.js`에 추가
+- `src/schedules.js`의 `skipWeekend`에서 말일 반복 거래가 주말과 겹칠 때 달이 바뀌는 버그 찾기
+- `src/money.js`의 `parseWon`에 억 단위, 띄어 쓴 `3만 2천`, 빈칸, 앞에 `-`가 붙은 값을 넣는 시험 작성
+- `src/csv.js`의 `guessColumns`가 카드사 머리글을 잘못 고르는 가상 CSV 사례 만들기와 수정
+- `src/rules.js`의 `rankRules`에서 점수가 같은 규칙 둘이 id 순서로 정해지는지 `test/rules.test.js`에 시험 추가
+- `src/csv.js`의 `toCSV`에서 엑셀 수식으로 시작하는 메모를 막는 처리의 빠진 기호 찾기
+- 월 보고 화면 캡처를 읽고 `src/styles.css`에서 긴 분류 이름과 금액이 겹치는 곳 수정
+
+로컬 모델만으로 안 되는 일:
+
+- 실제 휴대폰 브라우저에서 봉투 옮기기와 자동 입력 확인
+- 실제 은행·카드사 CSV로 가져오기 확인
+<!-- local-model:end -->
