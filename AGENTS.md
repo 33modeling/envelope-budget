@@ -1,52 +1,46 @@
-> **작업 순서** · 이 문서와 [프로젝트 안내](./README.md)를 먼저 읽는다. 수정할 파일까지 경로를 따라 하위 지침을 확인하고, 기존 변경 사항과 이번 작업의 검증 범위를 구분한다.
-
 <!-- repo-navigation:begin -->
-# 에이전트 작업 가이드 · envelope-budget
+# envelope-budget 작업 지침
 
 봉투 가계부 (envelope-budget) — 달마다 돈을 봉투(분류)에 나눠 담는 한국어 가계부 웹앱. 휴대폰 화면 기준, 서버 없이 브라우저에만 저장한다.
 
-- 작업 전 읽을 문서 · `README.md`, `docs/ARCHITECTURE.md`.
+먼저 `README.md`를 읽는다. 더 필요하면 `docs/ARCHITECTURE.md`(설계와 모듈 연결), `docs/code-atlas.md`(데이터 흐름과 바꿀 때 영향받는 곳)를 본다. 고칠 파일이 있는 폴더에 `AGENTS.md`가 따로 있으면 그 규칙을 먼저 따른다.
 
-## 변경 지점 찾기
+## 명령
 
-- 환경·빌드 설정 · `package.json`. 버전과 작업 디렉터리를 확인하고 기존 잠금 파일을 유지한다.
-- 진입 후보 — `src/main.js` · `render`, `syncTxForm`, `download`, `esc` · `localStorage`, `URL.createObjectURL`
-- 화면 구성 — `index.html` · `main`, `nav`, `dialog`, `dialogBody`
-- 상태·저장 — `src/store.js` · `validState`, `load`, `save`, `updateTransaction` · `localStorage`
-- `src/csv.js` · `parseDate`, `decodeBytes`, `parseCSV`, `detectDelimiter`
-- `src/money.js` · `parseWon`, `formatWon`
-- 핵심 로직 — `src/rules.js` · `ruleScore`, `normalizeName`, `rankRules`, `ruleMatches`
-- `src/budget.js` · `withAssigned`, `monthlyActivity`, `computeMonth`, `firstMonth`
-- 화면 구성 — `src/styles.css` · `env`, `top`, `card`, `pad`
+저장소 맨 위 폴더에서 실행한다.
 
-## 함께 추적할 참조
+```bash
+npm ci         # 의존성 설치, `node_modules`가 없을 때만
+npm test       # node --test test/*.test.js
+npm run build  # vite build
+```
 
-- `src/main.js`에서 참조하는 경로 · `src/styles.css`, `src/budget.js`, `src/money.js`, `src/months.js`.
-- `index.html`에서 참조하는 경로 · `src/main.js`.
-- `src/store.js`에서 참조하는 경로 · `src/rules.js`, `src/months.js`.
-- `src/csv.js`에서 참조하는 경로 · `src/months.js`, `src/money.js`, `src/rules.js`.
-- 이름이나 형식을 바꾸기 전에 참조 측의 기본값과 경로 해석을 확인한다. 직접 적힌 참조만으로 동적 로딩이나 모든 호출 관계가 드러나지는 않는다.
+서버를 띄우는 명령(`npm run dev`, `npm run preview`)은 사용자가 시켰을 때만 쓴다.
 
-## 작업 순서와 회귀 기준
+## 고치는 곳
 
-- `src/main.js` · `txForm` 정의 부근의 `categoryOptions`, `openDialog`, `syncTxForm` 호출을 대조한다. 입력 가공과 결과 반영 중 어느 단계에서 값이 달라지는지 나눠 본다.
-- `src/store.js` · `sampleState` 정의 부근의 `emptyState`, `addAccount`, `addTransaction` 호출을 대조한다. 입력 가공과 결과 반영 중 어느 단계에서 값이 달라지는지 나눠 본다.
-- `src/csv.js` · `rowsToTransactions` 정의 부근의 `parseDate` 호출을 대조한다. 입력 가공과 결과 반영 중 어느 단계에서 값이 달라지는지 나눠 본다.
-- `src/main.js` · `click`, `change`, `input`, `submit` 이벤트 등록 지점을 찾는다. 동일 동작에서 핸들러가 두 번 불리거나 화면 전환 후 남는지 확인한다.
-- 대표 입력 한 건으로 변경 전 결과를 남긴다. 정상 입력과 빈 값, 경계값을 비교한다. 성공 후 같은 동작을 다시 수행했을 때 이전 결과와 상태가 섞이지 않는지 확인한다.
-- 모바일 세로 화면과 넓은 화면에서 긴 제목, 키보드 포커스, 뒤로 이동과 다시 열기를 확인한다. 표시만 바꾼 경우 저장 형식과 원본 값이 유지되는지 대조한다.
-- `src/main.js` · 빈 저장소와 이전 버전 데이터로 각각 시작한다. 읽기 실패가 정상 데이터 덮어쓰기로 이어지지 않는지 확인한다.
+- `src/main.js`: 시작 파일
+- `index.html`: 화면과 스타일
+- `src/store.js`: 상태·저장
+- `src/rules.js`: 계산과 규칙
+- `src/styles.css`: 화면과 스타일
+- `src/csv.js`: 주요 함수 `rowsToTransactions`, `parseDate`
+- `src/money.js`: 주요 함수 `parseWon`, `formatWon`
+- `src/budget.js`: 주요 함수 `withAssigned`, `monthlyActivity`, `computeMonth`
+- `test/`: 검사. 동작을 바꾸면 그 동작을 확인하는 검사도 함께 고친다.
+- `dist/`는 `npm run build`가 만들며 저장소에 넣지 않는다.
 
-## 검증과 인계
+## 일하는 규칙
 
-- `test/store-report.test.js`에서 `src/store.js`, `src/budget.js` 참조를 확인한다. 검토할 사례 · `계좌 시작 잔액은 수입, 옮기기는 두 계좌에 짝으로`, `넣을 때 규칙 적용, 분류를 고치면 규칙을 배운다`.
-- `test/csv.test.js`에서 `src/csv.js`, `src/money.js` 참조를 확인한다. 검토할 사례 · `따옴표·쉼표·줄바꿈·BOM`, `날짜·금액 읽기`.
-- `test/rules.test.js`에서 `src/rules.js` 참조를 확인한다. 검토할 사례 · `구체적인 규칙이 나중에 적용돼 이긴다`, `대소문자·공백 무시, 이름 바꾸기, 금액 조건`.
-- 기존 의존성 환경에서 `package.json`의 실행 내용을 확인한다. 변경 범위에 맞춰 `npm test` → `npm run build` 순으로 선택한다.
-- 검사 후보 · `test/store-report.test.js`.
-- 검사 후보 · `test/csv.test.js`.
-- 검사 후보 · `test/rules.test.js`.
-- 검사 후보 · `test/budget.test.js` — `base`.
-- 좁은 범위로 재현할 때는 테스트의 사전 조건과 외부 의존성을 먼저 읽고 `node --test test/store-report.test.js`, `node --test test/csv.test.js` 중 해당하는 명령을 선택한다.
-- 작업 전후 `git status --short`로 기존 변경을 구분한다. `git diff --cached --check`와 `git diff --cached --stat`으로 커밋 범위를 확인한다. 실행한 검사와 미실행 사유를 구분하고 인증값과 개인 자료는 제외한다.
+- 질문에는 답만 한다. 고치라는 말이 있을 때 고치고, 시킨 범위만 바꾼다.
+- 시작할 때 `git status --short`를 본다. 내가 바꾸지 않은 변경은 그대로 두고, 내 파일만 골라 커밋한다.
+- 파일 이름, 명령, 숫자는 기억이 아니라 파일을 열어 확인하고 쓴다. 확인하지 못한 것은 확인하지 못했다고 적는다.
+- 비밀번호, 토큰, 개인 자료는 커밋과 출력에 넣지 않는다. 커밋 문구와 파일에 AI 도구 이름이나 서명을 넣지 않는다.
+
+## 끝내는 기준
+
+1. 바꾼 뒤 `npm test`, `npm run build` 중 바꾼 부분에 해당하는 것을 실행했고 모두 통과했다. 실패하면 출력 그대로 보고하고 원인을 고친다.
+2. 화면을 바꿨으면 폭 390px과 1280px에서 글자 넘침, 가로 스크롤, 콘솔 오류가 없는지 봤다.
+3. 커밋하고 push한 뒤 `git ls-remote origin HEAD`가 내 커밋과 같은지 확인했다.
+4. 보고에 바뀐 점, 실행한 명령과 결과, 하지 못한 확인을 적었다.
 <!-- repo-navigation:end -->
