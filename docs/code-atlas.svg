@@ -1,90 +1,77 @@
-<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="label" width="1000" height="909" viewBox="0 0 1000 909" font-family="DejaVu Sans Mono, Noto Sans CJK KR, monospace"><title id="label">envelope-budget · 유지보수 점검</title><rect width="100%" height="100%" rx="12" fill="#f4f8fa"/>
-<text x="28" y="40" fill="#152f45" font-size="23" font-weight="650">envelope-budget</text>
-<text x="797" y="39" fill="#425e70" font-size="17" font-weight="450">Git / e4b82b19f6</text>
-<path d="M28 60L972 60" stroke="#b8ccd5" stroke-width="1.8"/>
-<text x="28" y="94" fill="#05635d" font-size="16" font-weight="650">01</text>
-<text x="75" y="94" fill="#152f45" font-size="19" font-weight="650">입출력 관련 코드 위치</text>
-<rect x="28" y="111" width="226" height="96" rx="6" fill="#deeeef"/>
-<text x="40" y="136" fill="#05635d" font-size="15" font-weight="650">입력</text>
-<text x="40" y="164" fill="#152f45" font-size="17" font-weight="650">input</text>
-<text x="40" y="190" fill="#425e70" font-size="15" font-weight="450">main.js · L85</text>
-<rect x="267" y="111" width="226" height="96" rx="6" fill="#e2ebf4"/>
-<text x="279" y="136" fill="#05635d" font-size="15" font-weight="650">처리</text>
-<text x="279" y="164" fill="#152f45" font-size="17" font-weight="650">formatWon</text>
-<text x="279" y="190" fill="#425e70" font-size="15" font-weight="450">main.js · L16</text>
-<rect x="506" y="111" width="226" height="96" rx="6" fill="#deeeef"/>
-<text x="518" y="136" fill="#05635d" font-size="15" font-weight="650">저장</text>
-<text x="518" y="164" fill="#152f45" font-size="17" font-weight="650">localStorage</text>
-<text x="518" y="190" fill="#425e70" font-size="15" font-weight="450">main.js · L12</text>
-<rect x="745" y="111" width="226" height="96" rx="6" fill="#e2ebf4"/>
-<text x="757" y="136" fill="#05635d" font-size="15" font-weight="650">출력</text>
-<text x="757" y="164" fill="#152f45" font-size="17" font-weight="650">render</text>
-<text x="757" y="190" fill="#425e70" font-size="15" font-weight="450">main.js · L25</text>
-<text x="28" y="244" fill="#05635d" font-size="16" font-weight="650">02</text>
-<text x="75" y="244" fill="#152f45" font-size="19" font-weight="650">주요 구문 순서   /   main.js  ·  postDueSchedules</text>
-<path d="M164 267L164 432" stroke="#05635d" stroke-width="1.8"/>
-<text x="43" y="288" fill="#425e70" font-size="16" font-weight="450">L35</text>
-<path d="M165 282L244 282" stroke="#05635d" stroke-width="1.8"/>
-<path d="M244 282l-9 -5v10Z" fill="#05635d"/>
-<text x="186" y="277" fill="#05635d" font-size="12" font-weight="450">호출</text>
-<text x="266" y="288" fill="#152f45" font-size="17" font-weight="650">dueTransactions()</text>
-<text x="43" y="321" fill="#425e70" font-size="16" font-weight="450">L35</text>
-<path d="M165 315L244 315" stroke="#05635d" stroke-width="1.8"/>
-<path d="M244 315l-9 -5v10Z" fill="#05635d"/>
-<text x="186" y="310" fill="#05635d" font-size="12" font-weight="450">호출</text>
-<text x="266" y="321" fill="#152f45" font-size="17" font-weight="650">today()</text>
-<text x="43" y="354" fill="#425e70" font-size="16" font-weight="450">L38</text>
-<path d="M165 348L244 348" stroke="#05635d" stroke-width="1.8"/>
-<path d="M244 348l-9 -5v10Z" fill="#05635d"/>
-<text x="186" y="343" fill="#05635d" font-size="12" font-weight="450">호출</text>
-<text x="266" y="354" fill="#152f45" font-size="17" font-weight="650">addTransaction()</text>
-<text x="43" y="387" fill="#425e70" font-size="16" font-weight="450">L39</text>
-<path d="M165 381L244 381" stroke="#05635d" stroke-width="1.8"/>
-<path d="M244 381l-9 -5v10Z" fill="#05635d"/>
-<text x="186" y="376" fill="#05635d" font-size="12" font-weight="450">호출</text>
-<text x="266" y="387" fill="#152f45" font-size="17" font-weight="650">save()</text>
-<text x="43" y="420" fill="#425e70" font-size="16" font-weight="450">L40</text>
-<path d="M165 414L244 414" stroke="#05635d" stroke-width="1.8"/>
-<path d="M244 414l-9 -5v10Z" fill="#05635d"/>
-<text x="186" y="409" fill="#05635d" font-size="12" font-weight="450">호출</text>
-<text x="266" y="420" fill="#152f45" font-size="17" font-weight="650">setTimeout()</text>
-<path d="M28 450L972 450" stroke="#b8ccd5" stroke-width="1.8"/>
-<text x="28" y="484" fill="#05635d" font-size="16" font-weight="650">03</text>
-<text x="75" y="484" fill="#152f45" font-size="19" font-weight="650">변경할 파일과 이를 참조하는 파일</text>
-<rect x="28" y="533" width="361" height="50" rx="6" fill="#152f45"/>
-<text x="42" y="564" fill="white" font-size="17" font-weight="650">src/months.js</text>
-<path d="M389 558L414 558" stroke="#05635d" stroke-width="1.8"/>
-<path d="M414 558L414 522" stroke="#05635d" stroke-width="1.8"/>
-<path d="M414 522L535 522" stroke="#05635d" stroke-width="1.8"/>
-<path d="M535 522l-9 -5v10Z" fill="#05635d"/>
-<text x="552" y="527" fill="#152f45" font-size="16" font-weight="450">src/budget.js</text>
-<path d="M389 558L414 558" stroke="#05635d" stroke-width="1.8"/>
-<path d="M414 558L414 558" stroke="#05635d" stroke-width="1.8"/>
-<path d="M414 558L535 558" stroke="#05635d" stroke-width="1.8"/>
-<path d="M535 558l-9 -5v10Z" fill="#05635d"/>
-<text x="552" y="563" fill="#152f45" font-size="16" font-weight="450">src/csv.js</text>
-<path d="M389 558L414 558" stroke="#05635d" stroke-width="1.8"/>
-<path d="M414 558L414 594" stroke="#05635d" stroke-width="1.8"/>
-<path d="M414 594L535 594" stroke="#05635d" stroke-width="1.8"/>
-<path d="M535 594l-9 -5v10Z" fill="#05635d"/>
-<text x="552" y="599" fill="#152f45" font-size="16" font-weight="450">src/main.js</text>
-<text x="428" y="511" fill="#05635d" font-size="14" font-weight="450">영향 후보</text>
-<text x="28" y="655" fill="#05635d" font-size="16" font-weight="650">07</text>
-<text x="75" y="655" fill="#152f45" font-size="19" font-weight="650">빌드와 실행 설정 발췌</text>
-<text x="52" y="686" fill="#425e70" font-size="16" font-weight="450">package.json · L9</text>
-<text x="575" y="686" fill="#05635d" font-size="16" font-weight="650">npm run dev</text>
-<text x="52" y="716" fill="#425e70" font-size="16" font-weight="450">package.json · L10</text>
-<text x="575" y="716" fill="#05635d" font-size="16" font-weight="650">npm run build</text>
-<text x="52" y="746" fill="#425e70" font-size="16" font-weight="450">package.json · L11</text>
-<text x="575" y="746" fill="#05635d" font-size="16" font-weight="650">npm run preview</text>
-<path d="M28 784L972 784" stroke="#b8ccd5" stroke-width="1.8"/>
-<text x="32" y="816" fill="#425e70" font-size="16" font-weight="450">테스트 후보</text>
-<text x="32" y="850" fill="#152f45" font-size="24" font-weight="650">5</text>
-<text x="270" y="816" fill="#425e70" font-size="16" font-weight="450">순환 그룹</text>
-<text x="270" y="850" fill="#152f45" font-size="24" font-weight="650">0</text>
-<text x="508" y="816" fill="#425e70" font-size="16" font-weight="450">동일 파일 그룹</text>
-<text x="508" y="850" fill="#152f45" font-size="24" font-weight="650">0</text>
-<text x="746" y="816" fill="#425e70" font-size="16" font-weight="450">80줄 초과 함수</text>
-<text x="746" y="850" fill="#152f45" font-size="24" font-weight="650">0</text>
-<text x="30" y="885" fill="#425e70" font-size="16" font-weight="450">정적 분석 발췌 · 호출 순서는 분기, 비동기 실행과 중첩 호출에 따라 달라질 수 있습니다.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="782" viewBox="0 0 960 782" role="img" aria-labelledby="title desc">
+<title id="title">envelope-budget · 소스에서 확인한 구조</title>
+<desc id="desc">src/main.js · postDueSchedules · dueTransactions L35, today L35, addTransaction L38, save L39, setTimeout L40 | 입력 · input · src/main.js:85 | 저장 · localStorage · src/main.js:12 | 출력 · render · src/main.js:25 | 화면 · button · src/main.js:59 | src/months.js · 6 | src/rules.js · 4 | src/budget.js · 4 | src/money.js · 3</desc>
+<rect width="960" height="782" fill="#f7fafc"/>
+<text x="25" y="106" font-family="DejaVu Sans,Noto Sans CJK KR,Apple SD Gothic Neo,sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#112b41">소스에 적힌 순서</text>
+<text x="934" y="106" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="16" font-weight="400" text-anchor="end" fill="#435d70">src/main.js:34</text>
+<rect x="24" y="125" width="302" height="221" rx="10" fill="#112b41" stroke="none"/>
+<text x="42" y="241" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="19" font-weight="700" text-anchor="start" fill="#ffffff">postDueSchedules</text>
+<path d="M326 235H359" fill="none" stroke="#1557a2" stroke-width="2" stroke-linejoin="round"/>
+<rect x="353" y="143" width="12" height="12" rx="6" fill="#1557a2" stroke="none"/>
+<rect x="378" y="131" width="558" height="37" rx="6" fill="#e4eff9" stroke="none"/>
+<text x="395" y="155" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="16" font-weight="700" text-anchor="start" fill="#1557a2">L35</text>
+<text x="490" y="155" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="17" font-weight="700" text-anchor="start" fill="#112b41">dueTransactions</text>
+<path d="M359 149V192" fill="none" stroke="#1557a2" stroke-width="2" stroke-linejoin="round"/>
+<rect x="353" y="186" width="12" height="12" rx="6" fill="#1557a2" stroke="none"/>
+<rect x="378" y="174" width="558" height="37" rx="6" fill="#ffffff" stroke="none"/>
+<text x="395" y="198" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="16" font-weight="700" text-anchor="start" fill="#1557a2">L35</text>
+<text x="490" y="198" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="17" font-weight="700" text-anchor="start" fill="#112b41">today</text>
+<path d="M359 192V235" fill="none" stroke="#1557a2" stroke-width="2" stroke-linejoin="round"/>
+<rect x="353" y="229" width="12" height="12" rx="6" fill="#1557a2" stroke="none"/>
+<rect x="378" y="217" width="558" height="37" rx="6" fill="#e4eff9" stroke="none"/>
+<text x="395" y="241" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="16" font-weight="700" text-anchor="start" fill="#1557a2">L38</text>
+<text x="490" y="241" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="17" font-weight="700" text-anchor="start" fill="#112b41">addTransaction</text>
+<path d="M359 235V278" fill="none" stroke="#1557a2" stroke-width="2" stroke-linejoin="round"/>
+<rect x="353" y="272" width="12" height="12" rx="6" fill="#1557a2" stroke="none"/>
+<rect x="378" y="260" width="558" height="37" rx="6" fill="#ffffff" stroke="none"/>
+<text x="395" y="284" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="16" font-weight="700" text-anchor="start" fill="#1557a2">L39</text>
+<text x="490" y="284" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="17" font-weight="700" text-anchor="start" fill="#112b41">save</text>
+<path d="M359 278V321" fill="none" stroke="#1557a2" stroke-width="2" stroke-linejoin="round"/>
+<rect x="353" y="315" width="12" height="12" rx="6" fill="#1557a2" stroke="none"/>
+<rect x="378" y="303" width="558" height="37" rx="6" fill="#e4eff9" stroke="none"/>
+<text x="395" y="327" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="16" font-weight="700" text-anchor="start" fill="#1557a2">L40</text>
+<text x="490" y="327" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="17" font-weight="700" text-anchor="start" fill="#112b41">setTimeout</text>
+<text x="25" y="386" font-family="DejaVu Sans,Noto Sans CJK KR,Apple SD Gothic Neo,sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#112b41">기능별 코드 위치</text>
+<rect x="24" y="405" width="450" height="70" rx="10" fill="#ffffff" stroke="#c7d6e0"/>
+<rect x="24" y="405" width="110" height="70" rx="10" fill="#daefe9" stroke="none"/>
+<text x="79" y="446" font-family="DejaVu Sans,Noto Sans CJK KR,Apple SD Gothic Neo,sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#006858">입력</text>
+<text x="150" y="432" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="17" font-weight="700" text-anchor="start" fill="#112b41">input</text>
+<text x="150" y="456" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="15" font-weight="400" text-anchor="start" fill="#435d70">src/main.js:85</text>
+<rect x="486" y="405" width="450" height="70" rx="10" fill="#ffffff" stroke="#c7d6e0"/>
+<rect x="486" y="405" width="110" height="70" rx="10" fill="#daefe9" stroke="none"/>
+<text x="541" y="446" font-family="DejaVu Sans,Noto Sans CJK KR,Apple SD Gothic Neo,sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#006858">저장</text>
+<text x="612" y="432" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="17" font-weight="700" text-anchor="start" fill="#112b41">localStorage</text>
+<text x="612" y="456" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="15" font-weight="400" text-anchor="start" fill="#435d70">src/main.js:12</text>
+<rect x="24" y="484" width="450" height="70" rx="10" fill="#ffffff" stroke="#c7d6e0"/>
+<rect x="24" y="484" width="110" height="70" rx="10" fill="#daefe9" stroke="none"/>
+<text x="79" y="525" font-family="DejaVu Sans,Noto Sans CJK KR,Apple SD Gothic Neo,sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#006858">출력</text>
+<text x="150" y="511" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="17" font-weight="700" text-anchor="start" fill="#112b41">render</text>
+<text x="150" y="535" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="15" font-weight="400" text-anchor="start" fill="#435d70">src/main.js:25</text>
+<rect x="486" y="484" width="450" height="70" rx="10" fill="#ffffff" stroke="#c7d6e0"/>
+<rect x="486" y="484" width="110" height="70" rx="10" fill="#daefe9" stroke="none"/>
+<text x="541" y="525" font-family="DejaVu Sans,Noto Sans CJK KR,Apple SD Gothic Neo,sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#006858">화면</text>
+<text x="612" y="511" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="17" font-weight="700" text-anchor="start" fill="#112b41">button</text>
+<text x="612" y="535" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="15" font-weight="400" text-anchor="start" fill="#435d70">src/main.js:59</text>
+<text x="25" y="595" font-family="DejaVu Sans,Noto Sans CJK KR,Apple SD Gothic Neo,sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#112b41">이 파일을 직접 참조하는 파일 수</text>
+<text x="25" y="633" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="16" font-weight="700" text-anchor="start" fill="#112b41">src/months.js</text>
+<rect x="492" y="617" width="377" height="17" rx="4" fill="#e0e8ee" stroke="none"/>
+<rect x="492" y="617" width="377" height="17" rx="4" fill="#1557a2" stroke="none"/>
+<text x="932" y="633" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="17" font-weight="700" text-anchor="end" fill="#1557a2">6</text>
+<text x="25" y="670" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="16" font-weight="700" text-anchor="start" fill="#112b41">src/rules.js</text>
+<rect x="492" y="654" width="377" height="17" rx="4" fill="#e0e8ee" stroke="none"/>
+<rect x="492" y="654" width="251" height="17" rx="4" fill="#1557a2" stroke="none"/>
+<text x="932" y="670" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="17" font-weight="700" text-anchor="end" fill="#1557a2">4</text>
+<text x="25" y="707" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="16" font-weight="700" text-anchor="start" fill="#112b41">src/budget.js</text>
+<rect x="492" y="691" width="377" height="17" rx="4" fill="#e0e8ee" stroke="none"/>
+<rect x="492" y="691" width="251" height="17" rx="4" fill="#1557a2" stroke="none"/>
+<text x="932" y="707" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="17" font-weight="700" text-anchor="end" fill="#1557a2">4</text>
+<text x="25" y="744" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="16" font-weight="700" text-anchor="start" fill="#112b41">src/money.js</text>
+<rect x="492" y="728" width="377" height="17" rx="4" fill="#e0e8ee" stroke="none"/>
+<rect x="492" y="728" width="188" height="17" rx="4" fill="#1557a2" stroke="none"/>
+<text x="932" y="744" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="17" font-weight="700" text-anchor="end" fill="#1557a2">3</text>
+<rect x="0" y="0" width="960" height="67" rx="0" fill="#112b41" stroke="none"/>
+<rect x="23" y="19" width="5" height="29" rx="2" fill="#4bd6c7" stroke="none"/>
+<text x="42" y="42" font-family="DejaVu Sans Mono,Consolas,monospace" font-size="23" font-weight="700" text-anchor="start" fill="#ffffff">envelope-budget</text>
+<text x="935" y="41" font-family="DejaVu Sans,Noto Sans CJK KR,Apple SD Gothic Neo,sans-serif" font-size="19" font-weight="700" text-anchor="end" fill="#ddf7f4">소스에서 확인한 구조</text>
+<path d="M24 767H936" fill="none" stroke="#c7d6e0" stroke-width="1" stroke-linejoin="round"/>
 </svg>
